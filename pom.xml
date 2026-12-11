@@ -40,7 +40,7 @@
     <junit.version>5.14.5</junit.version>
     <junit-platform.version>1.14.5</junit-platform.version>
     <assertj.version>3.27.7</assertj.version>
-    <httpclient5.version>5.6.5</httpclient5.version>
+    <httpclient5.version>5.6.6</httpclient5.version>
     <amqp-client.version>5.38.0</amqp-client.version>
     <logback.version>1.2.13</logback.version>
     <bouncycastle.version>1.87</bouncycastle.version>
