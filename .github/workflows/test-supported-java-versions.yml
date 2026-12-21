@@ -5,9 +5,13 @@ on:
     - cron: '0 4 * * *'
   workflow_dispatch:
 
+permissions: {}
+
 jobs:
   build:
     runs-on: ubuntu-26.04
+    permissions:
+      contents: read
     strategy:
       matrix:
         distribution: [ 'temurin' ]
@@ -17,9 +21,11 @@ jobs:
             version: '17'
     name:  Test against Java ${{ matrix.distribution }} ${{ matrix.version }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Set up JDK
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: ${{ matrix.distribution }}
           java-version: ${{ matrix.version }}
