@@ -1,0 +1,24 @@
+name: Prepare release Hop
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: 'Run release:prepare in dry-run mode only (no commit, no tag, no push)'
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    permissions:
+      contents: write # pushes the release commits and the tag
+    uses: rabbitmq/java-release/.github/workflows/maven-prepare-release.yml@d99e92bf91a617288ee7d594179a9eefa6b0c3c9 # v1.0.0
+    with:
+      java-version: '11'
+      dry-run: ${{ inputs.dry-run }}
