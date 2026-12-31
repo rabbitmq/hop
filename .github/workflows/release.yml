@@ -24,7 +24,7 @@ jobs:
       contents: read
       id-token: write # Sigstore certificates
       attestations: write # build provenance
-    uses: rabbitmq/java-release/.github/workflows/maven-release.yml@d99e92bf91a617288ee7d594179a9eefa6b0c3c9 # v1.0.0
+    uses: rabbitmq/java-release/.github/workflows/maven-release.yml@9c0c4faedee63f872311bc8e5d4f9d3464ad8493 # v1.2.0
     with:
       java-version: '11'
       rehearsal-version: ${{ inputs.rehearsal-version }}
